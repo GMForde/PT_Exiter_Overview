@@ -1,0 +1,17 @@
+{
+  "base": {
+    "animation": {
+      "duration": "700ms",
+      "keyframes": {
+        "0%": {
+          "borderColor": "#c4c4c4",
+          "fill": "#c4c4c4"
+        },
+        "100%": {
+          "backgroundColor": "#00AC00",
+          "color": "#000000"
+        }
+      }
+    }
+  }
+}

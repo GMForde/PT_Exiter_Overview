@@ -1,0 +1,2034 @@
+{
+  "custom": {},
+  "params": {
+    "tagPath": "[default]ROL/Motor01"
+  },
+  "propConfig": {
+    "params.tagPath": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 300,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Nav_Menu"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "props.params.faulted": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                },
+                "tagPath": "{tagPath}/HMI_MotorControl/bError"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "selectedTab": 0
+          },
+          "path": "ROL_Popups/Motor/Embedded Views/Nav_Menu",
+          "style": {
+            "borderRightStyle": "none"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "State"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "propConfig": {
+                      "props.style.classes": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "TagPath": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{TagPath}/Val_Sts"
+                          },
+                          "transforms": [
+                            {
+                              "fallback": "",
+                              "inputType": "scalar",
+                              "mappings": [
+                                {
+                                  "input": 0,
+                                  "output": "States/Motor/noMode"
+                                },
+                                {
+                                  "input": 1,
+                                  "output": "States/Motor/stopped"
+                                },
+                                {
+                                  "input": 2,
+                                  "output": "States/Motor/forward"
+                                },
+                                {
+                                  "input": 3,
+                                  "output": "States/Motor/reverse"
+                                },
+                                {
+                                  "input": 4,
+                                  "output": "States/Motor/auto"
+                                },
+                                {
+                                  "input": 5,
+                                  "output": "States/Motor/starting"
+                                },
+                                {
+                                  "input": 6,
+                                  "output": "States/Motor/starting"
+                                },
+                                {
+                                  "input": 7,
+                                  "output": "States/Motor/starting"
+                                },
+                                {
+                                  "input": 8,
+                                  "output": "States/Motor/hand"
+                                },
+                                {
+                                  "input": 9,
+                                  "output": "States/Motor/hand"
+                                },
+                                {
+                                  "input": 10,
+                                  "output": "States/Motor/stopped"
+                                }
+                              ],
+                              "outputType": "style-list",
+                              "type": "map"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderStyle": "solid",
+                        "marginLeft": 10,
+                        "marginRight": 10
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Desc"
+                    },
+                    "position": {
+                      "basis": "10px",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "../State.props.style.classes"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tstring \u003d value\n\tlastSeparator \u003d string.rfind(\"/\")\n\tlenString \u003d len(string)\n\tstate \u003d string[lastSeparator+1:lenString]\n\treturn state.title()",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/label",
+                        "textAlign": "left"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_Separator"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Status"
+                },
+                "position": {
+                  "basis": "60px"
+                },
+                "props": {
+                  "alignItems": "center"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tbasePath \u003d self.view.params.tagPath\n\ttag_path \u003d basePath + \"/Inp_OvrdCmd\"\n\tactive_value \u003d 2\n\n\tsystem.tag.writeBlocking([tag_path], [active_value])"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "StopSeq"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "image": {
+                        "height": 40,
+                        "icon": {
+                          "color": "#808080",
+                          "path": "material/stop"
+                        },
+                        "width": 40
+                      },
+                      "primary": false,
+                      "style": {
+                        "backgroundColor": "#AAAAAA",
+                        "classes": "Popups/Commands/OperatorCmd"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tbasePath \u003d self.view.params.tagPath\n\ttag_path \u003d basePath + \"/Inp_OvrdCmd\"\n\tactive_value \u003d 1\n\n\tsystem.tag.writeBlocking([tag_path], [active_value])"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "StartSeq"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "image": {
+                        "height": 40,
+                        "icon": {
+                          "color": "#808080",
+                          "path": "material/play_arrow"
+                        },
+                        "width": 40
+                      },
+                      "primary": false,
+                      "style": {
+                        "backgroundColor": "#AAAAAA",
+                        "classes": "Popups/Commands/OperatorCmd"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\t\n\tbasePath \u003d self.view.params.tagPath\n\ttag_path \u003d basePath + \"/HMI_MotorControl/bPB_ResetError\"\n\t\n\tactive_value \u003d True\n\tdeactive_value \u003d False\n\tdelay \u003d 0.5\n\t\n\ttry:\n\t    write_result_on \u003d system.tag.writeBlocking([tag_path], [active_value])\n\t\n\texcept Exception as e:\n\t    return\n\n\timport time\n\ttime.sleep(delay)\n\twrite_result_off \u003d system.tag.writeBlocking([tag_path], [deactive_value])\n\t"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "ResetSeq"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "image": {
+                        "height": 30,
+                        "icon": {
+                          "color": "#808080",
+                          "path": "material/refresh"
+                        },
+                        "width": 30
+                      },
+                      "primary": false,
+                      "style": {
+                        "backgroundColor": "#AAAAAA",
+                        "classes": "Popups/Commands/OperatorCmd"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "Commands"
+                },
+                "position": {
+                  "basis": "60px"
+                },
+                "props": {
+                  "justify": "flex-end"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "style": {
+                    "classes": "Popups/General/label"
+                  },
+                  "text": "Mode"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "MultiStateButton"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "propConfig": {
+                  "props.controlValue": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}/iModes/iMode"
+                      },
+                      "type": "tag"
+                    }
+                  },
+                  "props.indicatorValue": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}/iModes/iModeState"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "orientation": "row",
+                  "states": [
+                    {
+                      "selectedStyle": {
+                        "classes": "States/Motor/auto"
+                      },
+                      "text": "Auto",
+                      "unselectedStyle": {
+                        "classes": "States/Motor/noMode"
+                      },
+                      "value": 1
+                    },
+                    {
+                      "selectedStyle": {
+                        "classes": "States/Motor/hand"
+                      },
+                      "text": "Hand",
+                      "unselectedStyle": {
+                        "classes": "States/Motor/noMode"
+                      },
+                      "value": 2
+                    }
+                  ],
+                  "style": {
+                    "marginLeft": 5,
+                    "marginRight": 5
+                  }
+                },
+                "type": "ia.input.multi-state-button"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_Hand_Cmd"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/General/label"
+                      },
+                      "text": "Hand commands"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": {
+                              "config": {
+                                "script": "\tsystem.tag.writeBlocking(self.view.params.tagPath+\"/HMI_MotorControl/bPB_Forward\",1)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "btn_Forward"
+                        },
+                        "position": {
+                          "basis": "40px"
+                        },
+                        "propConfig": {
+                          "position.display": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "tagPath": "{view.params.tagPath}"
+                                },
+                                "tagPath": "{tagPath}/HMI_MotorControl/bPBEN_Forward"
+                              },
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "States/Motor/noMode",
+                            "marginBottom": 2,
+                            "marginLeft": 5,
+                            "marginRight": 5
+                          },
+                          "text": "Forward"
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": {
+                              "config": {
+                                "script": "\tsystem.tag.writeBlocking(self.view.params.tagPath+\"/HMI_MotorControl/bPB_Stop\",1)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "btn_Stop"
+                        },
+                        "position": {
+                          "basis": "40px"
+                        },
+                        "propConfig": {
+                          "position.display": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "tagPath": "{view.params.tagPath}"
+                                },
+                                "tagPath": "{tagPath}/HMI_MotorControl/bPBEN_Stop"
+                              },
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "States/Motor/noMode",
+                            "marginBottom": 2,
+                            "marginLeft": 5,
+                            "marginRight": 5
+                          },
+                          "text": "Stop"
+                        },
+                        "type": "ia.input.button"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "120px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "HandCmd"
+                },
+                "position": {
+                  "basis": "160px"
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}/iModes/Sts_Hand"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Overview"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../Nav_Menu.props.params.selectedTab}\u003d0"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "Popups/General/core",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Desc"
+                    },
+                    "position": {
+                      "basis": "32px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/General/description"
+                      },
+                      "text": "Timeout to Start:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "value"
+                    },
+                    "position": {
+                      "basis": "100px"
+                    },
+                    "propConfig": {
+                      "props.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Cfg_FailToStartT"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "mode": "protected"
+                    },
+                    "type": "ia.input.numeric-entry-field"
+                  },
+                  {
+                    "meta": {
+                      "name": "Unit"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/General/description"
+                      },
+                      "text": "s"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "timeout"
+                },
+                "position": {
+                  "basis": "25px"
+                },
+                "props": {
+                  "style": {
+                    "marginTop": 2,
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Desc"
+                    },
+                    "position": {
+                      "basis": "32px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/General/description"
+                      },
+                      "text": "Timeout to Stop:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "value"
+                    },
+                    "position": {
+                      "basis": "100px"
+                    },
+                    "propConfig": {
+                      "props.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Cfg_FailToStopT"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "mode": "protected"
+                    },
+                    "type": "ia.input.numeric-entry-field"
+                  },
+                  {
+                    "meta": {
+                      "name": "Unit"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/General/description"
+                      },
+                      "text": "s"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "timeout_0"
+                },
+                "position": {
+                  "basis": "25px"
+                },
+                "props": {
+                  "style": {
+                    "marginTop": 2,
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Maintenance"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../Nav_Menu.props.params.selectedTab}\u003d1"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "Popups/General/core",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\t\n\tbasePath \u003d self.view.params.tagPath\n\ttag_path \u003d basePath + \"/OCmd/OCmd_SeqReset\"\n\t\n\tactive_value \u003d True\n\tdeactive_value \u003d False\n\tdelay \u003d 0.5\n\t\n\ttry:\n\t    write_result_on \u003d system.tag.writeBlocking([tag_path], [active_value])\n\t\n\texcept Exception as e:\n\t    return\n\n\timport time\n\ttime.sleep(delay)\n\twrite_result_off \u003d system.tag.writeBlocking([tag_path], [deactive_value])\n\t"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Interlocks"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "image": {
+                        "height": 30,
+                        "icon": {
+                          "color": "#808080",
+                          "path": "material/refresh"
+                        },
+                        "width": 30
+                      },
+                      "primary": false,
+                      "style": {
+                        "backgroundColor": "#AAAAAA",
+                        "classes": "Popups/Commands/OperatorCmd"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "Reset"
+                },
+                "position": {
+                  "basis": "60px"
+                },
+                "props": {
+                  "justify": "flex-end"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "LabelIn"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "style": {
+                    "classes": "Popups/General/label"
+                  },
+                  "text": "Device Not Ready Reasons:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "circle"
+                        },
+                        "propConfig": {
+                          "props.style.classes": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "tagPath": "{view.params.tagPath}"
+                                },
+                                "tagPath": "{tagPath}/Nrdy/Nrdy_OoS"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": false,
+                                      "output": "Popups/General/InOutStateOff"
+                                    },
+                                    {
+                                      "input": true,
+                                      "output": "Popups/General/InOutStateOn"
+                                    }
+                                  ],
+                                  "outputType": "style-list",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "cx": 250,
+                          "cy": "250",
+                          "r": "210",
+                          "style": {
+                            "stroke": "#000000",
+                            "strokeWidth": "3"
+                          }
+                        },
+                        "type": "ia.shapes.circle"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Esb_FillPipe"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "elements": [],
+                      "viewBox": "0 0 500 500"
+                    },
+                    "type": "ia.container.drawing"
+                  },
+                  {
+                    "meta": {
+                      "name": "Desc"
+                    },
+                    "position": {
+                      "basis": "32px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/Alarms/IOsignals"
+                      },
+                      "text": "Device Out of Service"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "OutofService"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "circle"
+                        },
+                        "propConfig": {
+                          "props.style.classes": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "tagPath": "{view.params.tagPath}"
+                                },
+                                "tagPath": "{tagPath}/Nrdy/Nrdy_CfgErr"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": false,
+                                      "output": "Popups/General/InOutStateOff"
+                                    },
+                                    {
+                                      "input": true,
+                                      "output": "Popups/General/InOutStateOn"
+                                    }
+                                  ],
+                                  "outputType": "style-list",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "cx": 250,
+                          "cy": "250",
+                          "r": "210",
+                          "style": {
+                            "stroke": "#000000",
+                            "strokeWidth": "3"
+                          }
+                        },
+                        "type": "ia.shapes.circle"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Esb_FillPipe"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "elements": [],
+                      "viewBox": "0 0 500 500"
+                    },
+                    "type": "ia.container.drawing"
+                  },
+                  {
+                    "meta": {
+                      "name": "Desc"
+                    },
+                    "position": {
+                      "basis": "32px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/Alarms/IOsignals"
+                      },
+                      "text": "Configuration Error"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "ConfigError"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "circle"
+                        },
+                        "propConfig": {
+                          "props.style.classes": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "tagPath": "{view.params.tagPath}"
+                                },
+                                "tagPath": "{tagPath}/Nrdy/Nrdy_Intlk"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": false,
+                                      "output": "Popups/General/InOutStateOff"
+                                    },
+                                    {
+                                      "input": true,
+                                      "output": "Popups/General/InOutStateOn"
+                                    }
+                                  ],
+                                  "outputType": "style-list",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "cx": 250,
+                          "cy": "250",
+                          "r": "210",
+                          "style": {
+                            "stroke": "#000000",
+                            "strokeWidth": "3"
+                          }
+                        },
+                        "type": "ia.shapes.circle"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Esb_FillPipe"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "elements": [],
+                      "viewBox": "0 0 500 500"
+                    },
+                    "type": "ia.container.drawing"
+                  },
+                  {
+                    "meta": {
+                      "name": "Desc"
+                    },
+                    "position": {
+                      "basis": "32px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/Alarms/IOsignals"
+                      },
+                      "text": "Device Interlocks NOK"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "DeviceInlkNOK"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "circle"
+                        },
+                        "propConfig": {
+                          "props.style.classes": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "tagPath": "{view.params.tagPath}"
+                                },
+                                "tagPath": "{tagPath}/Nrdy/Nrdy_Perm"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": false,
+                                      "output": "Popups/General/InOutStateOff"
+                                    },
+                                    {
+                                      "input": true,
+                                      "output": "Popups/General/InOutStateOn"
+                                    }
+                                  ],
+                                  "outputType": "style-list",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "cx": 250,
+                          "cy": "250",
+                          "r": "210",
+                          "style": {
+                            "stroke": "#000000",
+                            "strokeWidth": "3"
+                          }
+                        },
+                        "type": "ia.shapes.circle"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Esb_FillPipe"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "elements": [],
+                      "viewBox": "0 0 500 500"
+                    },
+                    "type": "ia.container.drawing"
+                  },
+                  {
+                    "meta": {
+                      "name": "Desc"
+                    },
+                    "position": {
+                      "basis": "32px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/Alarms/IOsignals"
+                      },
+                      "text": "Device Permissives NOK"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "DevicePermNOK"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "circle"
+                        },
+                        "propConfig": {
+                          "props.style.classes": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "tagPath": "{view.params.tagPath}"
+                                },
+                                "tagPath": "{tagPath}/Nrdy/Nrdy_IOFault"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": false,
+                                      "output": "Popups/General/InOutStateOff"
+                                    },
+                                    {
+                                      "input": true,
+                                      "output": "Popups/General/InOutStateOn"
+                                    }
+                                  ],
+                                  "outputType": "style-list",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "cx": 250,
+                          "cy": "250",
+                          "r": "210",
+                          "style": {
+                            "stroke": "#000000",
+                            "strokeWidth": "3"
+                          }
+                        },
+                        "type": "ia.shapes.circle"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Esb_FillPipe"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "elements": [],
+                      "viewBox": "0 0 500 500"
+                    },
+                    "type": "ia.container.drawing"
+                  },
+                  {
+                    "meta": {
+                      "name": "Desc"
+                    },
+                    "position": {
+                      "basis": "32px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/Alarms/IOsignals"
+                      },
+                      "text": "I/O Fault"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "IOFault"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "circle"
+                        },
+                        "propConfig": {
+                          "props.style.classes": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "tagPath": "{view.params.tagPath}"
+                                },
+                                "tagPath": "{tagPath}/Nrdy/Nrdy_Fail"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": false,
+                                      "output": "Popups/General/InOutStateOff"
+                                    },
+                                    {
+                                      "input": true,
+                                      "output": "Popups/General/InOutStateOn"
+                                    }
+                                  ],
+                                  "outputType": "style-list",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "cx": 250,
+                          "cy": "250",
+                          "r": "210",
+                          "style": {
+                            "stroke": "#000000",
+                            "strokeWidth": "3"
+                          }
+                        },
+                        "type": "ia.shapes.circle"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Esb_FillPipe"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "elements": [],
+                      "viewBox": "0 0 500 500"
+                    },
+                    "type": "ia.container.drawing"
+                  },
+                  {
+                    "meta": {
+                      "name": "Desc"
+                    },
+                    "position": {
+                      "basis": "32px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/Alarms/IOsignals"
+                      },
+                      "text": "Device Failure"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "DeviceFailure"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "circle"
+                        },
+                        "propConfig": {
+                          "props.style.classes": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "tagPath": "{view.params.tagPath}"
+                                },
+                                "tagPath": "{tagPath}/Nrdy/Nrdy_PrioStop"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": false,
+                                      "output": "Popups/General/InOutStateOff"
+                                    },
+                                    {
+                                      "input": true,
+                                      "output": "Popups/General/InOutStateOn"
+                                    }
+                                  ],
+                                  "outputType": "style-list",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "cx": 250,
+                          "cy": "250",
+                          "r": "210",
+                          "style": {
+                            "stroke": "#000000",
+                            "strokeWidth": "3"
+                          }
+                        },
+                        "type": "ia.shapes.circle"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Esb_FillPipe"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "elements": [],
+                      "viewBox": "0 0 500 500"
+                    },
+                    "type": "ia.container.drawing"
+                  },
+                  {
+                    "meta": {
+                      "name": "Desc"
+                    },
+                    "position": {
+                      "basis": "32px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Popups/Alarms/IOsignals"
+                      },
+                      "text": "Operator or External priority \"Stop\""
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "OperStop"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_header"
+                    },
+                    "position": {
+                      "basis": "50px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "* A reset is required to clear this condition"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "lbl_reset"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "style": {
+                    "classes": "Popups/General/description"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Diagnostics"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../Nav_Menu.props.params.selectedTab}\u003d2"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "Popups/General/core",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\t\n\tbasePath \u003d self.view.params.tagPath\n\ttag_path \u003d basePath + \"/HMI_MotorControl/bPB_ResetError\"\n\t\n\tactive_value \u003d True\n\tdeactive_value \u003d False\n\tdelay \u003d 0.5\n\t\n\ttry:\n\t    write_result_on \u003d system.tag.writeBlocking([tag_path], [active_value])\n\t\n\texcept Exception as e:\n\t    return\n\n\timport time\n\ttime.sleep(delay)\n\twrite_result_off \u003d system.tag.writeBlocking([tag_path], [deactive_value])\n\t"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "ResetButton"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "image": {
+                        "height": 30,
+                        "icon": {
+                          "color": "#808080",
+                          "path": "material/refresh"
+                        },
+                        "width": 30
+                      },
+                      "primary": false,
+                      "style": {
+                        "backgroundColor": "#AAAAAA",
+                        "classes": "Popups/Commands/OperatorCmd"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "Reset"
+                },
+                "position": {
+                  "basis": "60px"
+                },
+                "props": {
+                  "justify": "flex-end"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "Alarm_0"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.style.classes": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}/ERROR_Motor/Alm_FailToStart"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": "",
+                          "inputType": "scalar",
+                          "mappings": [
+                            {
+                              "input": false,
+                              "output": "Popups/Alarms/AlarmBox_Off"
+                            },
+                            {
+                              "input": true,
+                              "output": "Popups/Alarms/AlarmBox_On"
+                            }
+                          ],
+                          "outputType": "style-list",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {},
+                  "text": "Fail to Start Alarm"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Alarm_1"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.style.classes": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}/ERROR_Motor/Alm_FailToStop"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": "",
+                          "inputType": "scalar",
+                          "mappings": [
+                            {
+                              "input": false,
+                              "output": "Popups/Alarms/AlarmBox_Off"
+                            },
+                            {
+                              "input": true,
+                              "output": "Popups/Alarms/AlarmBox_On"
+                            }
+                          ],
+                          "outputType": "style-list",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {},
+                  "text": "Fail to Stop Alarm"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Alarm_2"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.style.classes": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}/ERROR_Motor/Alm_IntlkTrip"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": "",
+                          "inputType": "scalar",
+                          "mappings": [
+                            {
+                              "input": false,
+                              "output": "Popups/Alarms/AlarmBox_Off"
+                            },
+                            {
+                              "input": true,
+                              "output": "Popups/Alarms/AlarmBox_On"
+                            }
+                          ],
+                          "outputType": "style-list",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {},
+                  "text": "Interlock Trip Alarm"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Alarm_3"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.style.classes": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}/ERROR_Motor/Alm_IOFault"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": "",
+                          "inputType": "scalar",
+                          "mappings": [
+                            {
+                              "input": false,
+                              "output": "Popups/Alarms/AlarmBox_Off"
+                            },
+                            {
+                              "input": true,
+                              "output": "Popups/Alarms/AlarmBox_On"
+                            }
+                          ],
+                          "outputType": "style-list",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {},
+                  "text": "IO Fault Alarm"
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Alarms"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../Nav_Menu.props.params.selectedTab}\u003d3"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "Popups/General/core",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_header"
+                    },
+                    "position": {
+                      "basis": "50px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Device Info"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Fct_Header_Device"
+                },
+                "position": {
+                  "basis": "40px"
+                },
+                "props": {
+                  "style": {
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_TagPath"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "TagPath:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_path"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.tagPath"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_DevDesc"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "Description:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_Desc"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{tagPath}.Description"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Fct_Core_Device"
+                },
+                "position": {
+                  "basis": "40px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "Popups/core"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_header"
+                    },
+                    "position": {
+                      "basis": "50px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Revision Info"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Fct_Header"
+                },
+                "position": {
+                  "basis": "40px"
+                },
+                "props": {
+                  "style": {
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_FcpID"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "Faceplate ID:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_ID"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "Motor Reversing Control"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_FcpRev"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "Revision:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_Rev"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "1.0.00"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Fct_Core"
+                },
+                "position": {
+                  "basis": "40px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "Popups/core"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Infos"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../Nav_Menu.props.params.selectedTab}\u003d99"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "Popups/General/core",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Core"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,1976 @@
+{
+  "custom": {},
+  "params": {
+    "selectedTab": null,
+    "tagPath": null
+  },
+  "propConfig": {
+    "params.tagPath": {
+      "binding": {
+        "config": {
+          "path": "view.params.tagPath"
+        },
+        "type": "property"
+      },
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 300,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Nav_Menu"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "props.params.faulted": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                },
+                "tagPath": "{tagPath}"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "selectedTab": 0
+          },
+          "path": "ROL_Popups/P_Seq/P_Seq_Interlock/Embedded Views/Nav_Menu",
+          "style": {
+            "borderRightStyle": "none"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "text": "Label",
+                      "textStyle": {
+                        "marginLeft": "15px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\t\n\tbasePath \u003d self.view.params.tagPath\n\ttag_path \u003d basePath + \"/OCmd/OCmd_SeqReset\"\n\t\n\tactive_value \u003d True\n\tdeactive_value \u003d False\n\tdelay \u003d 0.5\n\t\n\ttry:\n\t    write_result_on \u003d system.tag.writeBlocking([tag_path], [active_value])\n\t\n\texcept Exception as e:\n\t    return\n\n\timport time\n\ttime.sleep(delay)\n\twrite_result_off \u003d system.tag.writeBlocking([tag_path], [deactive_value])\n\t"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "ResetSeq"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "image": {
+                        "height": 30,
+                        "icon": {
+                          "color": "#808080",
+                          "path": "material/refresh"
+                        },
+                        "width": 30
+                      },
+                      "primary": false,
+                      "style": {
+                        "backgroundColor": "#AAAAAA",
+                        "classes": "Popups/Commands/OperatorCmd"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "Status_Reset"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "lbl_header"
+                },
+                "position": {
+                  "basis": "20px",
+                  "grow": 1
+                },
+                "props": {
+                  "style": {
+                    "classes": "Popups/General/label"
+                  },
+                  "text": "Interlocks:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_0"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/Alarms/IOsignals"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_0"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_1"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_1"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_2"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_2"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_3"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_3"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_4"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_4"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_5"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_5"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_6"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_6"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_7"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_7"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Left"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_8"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_8"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_9"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_9"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_10"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_10"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_11"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_11"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_12"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_12"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_13"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_13"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_14"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_14"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Drawing"
+                            },
+                            "position": {
+                              "basis": "30px"
+                            },
+                            "propConfig": {
+                              "props.elements[0].fill.paint": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "indirect",
+                                    "references": {
+                                      "tagPath": "{view.params.tagPath}"
+                                    },
+                                    "tagPath": "{tagPath}/Interlocks/Intlk_15"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "fallback": "#000000",
+                                      "inputType": "scalar",
+                                      "mappings": [
+                                        {
+                                          "input": false,
+                                          "output": "#808080"
+                                        },
+                                        {
+                                          "input": true,
+                                          "output": "#00D900"
+                                        }
+                                      ],
+                                      "outputType": "color",
+                                      "type": "map"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "elements": [
+                                {
+                                  "fill": {},
+                                  "height": 50,
+                                  "name": "rect",
+                                  "stroke": {
+                                    "paint": "#000000"
+                                  },
+                                  "style": {
+                                    "classes": "States/Interlock/off"
+                                  },
+                                  "type": "rect",
+                                  "width": 50,
+                                  "x": 25,
+                                  "y": 25
+                                }
+                              ],
+                              "style": {
+                                "classes": "States/Interlock/on"
+                              },
+                              "viewBox": "0 0 100 100"
+                            },
+                            "type": "ia.shapes.svg"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "50px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "classes": "Popups/General/IOdesc"
+                              },
+                              "text": "Label"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Interlock_15"
+                        },
+                        "position": {
+                          "basis": "36px"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Right"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Interlock"
+                },
+                "position": {
+                  "basis": "200px",
+                  "grow": 1
+                },
+                "props": {
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Overview"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../Nav_Menu.props.params.selectedTab}\u003d0"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "Popups/General/core",
+                "overflow": ""
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Maintenance"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../Nav_Menu.props.params.selectedTab}\u003d1"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "Popups/General/core",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_header"
+                    },
+                    "position": {
+                      "basis": "50px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Device Info"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Fct_Header_Device"
+                },
+                "position": {
+                  "basis": "40px"
+                },
+                "props": {
+                  "style": {
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_TagPath"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "TagPath:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_path"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.tagPath"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_DevDesc"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "Description:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_Desc"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Description"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Fct_Core_Device"
+                },
+                "position": {
+                  "basis": "40px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "Popups/core"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_header"
+                    },
+                    "position": {
+                      "basis": "50px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Revision Info"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Fct_Header"
+                },
+                "position": {
+                  "basis": "40px"
+                },
+                "props": {
+                  "style": {
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_FcpID"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "Faceplate ID:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_ID"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "Sequencer/Interlock"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_FcpRev"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "Revision:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_Rev"
+                    },
+                    "position": {
+                      "basis": "30px"
+                    },
+                    "props": {
+                      "text": "1.0.00"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Fct_Core"
+                },
+                "position": {
+                  "basis": "40px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "Popups/core"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Infos"
+            },
+            "position": {
+              "basis": "800px",
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../Nav_Menu.props.params.selectedTab}\u003d99"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "Popups/General/core",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Core"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

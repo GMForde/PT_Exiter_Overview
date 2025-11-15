@@ -1,0 +1,65 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 64,
+      "width": 1400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "small"
+            },
+            "props": {
+              "path": "Framework/Header Small Breakpoint"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "large"
+            },
+            "position": {
+              "size": "large"
+            },
+            "props": {
+              "path": "Framework/Header Large Breakpoint"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "breakpoint"
+        },
+        "position": {
+          "basis": "56px",
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "breakpoint": 700,
+          "style": {
+            "backgroundColor": "var(--neutral-20)",
+            "borderBottom": "1px solid var(--neutral-50)"
+          }
+        },
+        "type": "ia.container.breakpt"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Framework/Header"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,10 @@
+/* Direct stylesheet authoring is an advanced feature. Knowledge of CSS required.*/
+
+:root {
+    /* 1. Base e Fundo */
+    --color-bg-primary: #121212; /* Fundo principal escuro */
+    --color-bg-secondary: #808080; /* Fundo de cards/painéis */
+    --color-text-primary: #ffffff; /* Texto claro */
+    --color-text-secondary: #808080; /* Texto secundário (cinza) */
+    --color-border: #333333; /* Linhas de separação */
+}

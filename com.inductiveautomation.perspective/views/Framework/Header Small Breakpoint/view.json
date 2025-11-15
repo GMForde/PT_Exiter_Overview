@@ -1,0 +1,75 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 56,
+      "width": 600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "logoImage"
+        },
+        "props": {
+          "fit": {
+            "height": 60,
+            "mode": "absolute",
+            "width": 200
+          },
+          "source": "/system/images/Logo/Logo.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "id": "dock-menu-nav",
+                "type": "toggle"
+              },
+              "scope": "C",
+              "type": "dock"
+            }
+          }
+        },
+        "meta": {
+          "name": "menuButton"
+        },
+        "position": {
+          "basis": "88px",
+          "shrink": 0
+        },
+        "props": {
+          "image": {
+            "icon": {
+              "path": "material/menu"
+            },
+            "position": "right"
+          },
+          "justify": "space-around",
+          "primary": false,
+          "style": {
+            "margin": "8px 0"
+          },
+          "text": "Menu"
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "space-between",
+      "style": {
+        "classes": "Framework/Header",
+        "paddingRight": "8px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "#D5D5D5",
+      "borderColor": "#555555",
+      "borderStyle": "solid",
+      "borderWidth": "1px",
+      "fontSize": "11px",
+      "marginBottom": "4px",
+      "marginLeft": "8px",
+      "marginRight": "48px",
+      "marginTop": "4px",
+      "paddingLeft": "16px"
+    }
+  }
+}

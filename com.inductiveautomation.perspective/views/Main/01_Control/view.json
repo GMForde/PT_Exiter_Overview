@@ -1,0 +1,82 @@
+{
+  "custom": {
+    "largeScreen": false
+  },
+  "params": {},
+  "propConfig": {
+    "custom.largeScreen": {
+      "binding": {
+        "config": {
+          "expression": "({page.props.dimensions.viewport.width} \u003e\u003d 700)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "240px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.largeScreen"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "Main/Sidebar",
+          "useDefaultViewWidth": true
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "props": {
+              "text": "Control",
+              "textStyle": {
+                "color": "#D5D5D5"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "Main/Main"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

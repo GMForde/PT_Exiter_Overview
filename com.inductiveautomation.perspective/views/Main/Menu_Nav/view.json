@@ -1,0 +1,148 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 50
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "MenuTree"
+        },
+        "position": {
+          "basis": "300px",
+          "grow": 1
+        },
+        "props": {
+          "itemStyle": {
+            "classes": "Main/Menu_Nav_Items"
+          },
+          "items": [
+            {
+              "enabled": true,
+              "label": {
+                "icon": {
+                  "color": "#FFFFFF",
+                  "path": "material/home"
+                },
+                "text": ""
+              },
+              "style": {
+                "classes": ""
+              },
+              "target": "/Overview",
+              "visible": true
+            },
+            {
+              "enabled": true,
+              "label": {
+                "icon": {
+                  "color": "#FFFFFF",
+                  "path": "material/build"
+                },
+                "text": ""
+              },
+              "style": {
+                "classes": ""
+              },
+              "target": "/Control",
+              "visible": true
+            },
+            {
+              "enabled": true,
+              "label": {
+                "icon": {
+                  "color": "#FFFFFF",
+                  "path": "material/local_hospital"
+                },
+                "text": ""
+              },
+              "style": {
+                "classes": ""
+              },
+              "target": "/Diagnostics",
+              "visible": true
+            },
+            {
+              "enabled": true,
+              "label": {
+                "icon": {
+                  "color": "#FFFFFF",
+                  "path": "material/trending_up"
+                },
+                "text": ""
+              },
+              "style": {
+                "classes": ""
+              },
+              "target": "/Trends",
+              "visible": true
+            },
+            {
+              "enabled": true,
+              "label": {
+                "icon": {
+                  "color": "#FFFFFF",
+                  "path": "material/notifications"
+                },
+                "text": ""
+              },
+              "style": {
+                "classes": ""
+              },
+              "target": "/Alarms",
+              "visible": true
+            },
+            {
+              "enabled": true,
+              "label": {
+                "icon": {
+                  "color": "#FFFFFF",
+                  "path": "material/handyman"
+                },
+                "text": ""
+              },
+              "style": {
+                "classes": ""
+              },
+              "target": "/Setup",
+              "visible": true
+            },
+            {
+              "enabled": true,
+              "label": {
+                "icon": {
+                  "color": "#FFFFFF",
+                  "path": "material/lock"
+                },
+                "text": ""
+              },
+              "style": {
+                "classes": ""
+              },
+              "target": "/Security",
+              "visible": true
+            }
+          ],
+          "style": {
+            "classes": "Main/Menu_Nav"
+          }
+        },
+        "type": "ia.navigation.menutree"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Main/Menu_Nav"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

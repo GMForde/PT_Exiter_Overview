@@ -1,0 +1,16 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "stylesheet.css"
+  ],
+  "attributes": {
+    "lastModificationSignature": "dd87ee7158216b8a009fcbdf575340ffa4fe42f07e7d4e315257b939afe2582c",
+    "lastModification": {
+      "actor": "Mariano",
+      "timestamp": "2025-11-13T19:08:28Z"
+    }
+  }
+}

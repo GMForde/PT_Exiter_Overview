@@ -1,0 +1,9 @@
+{
+  "base": {
+    "style": {
+      "color": "#4747FF",
+      "fontWeight": "bold",
+      "textAlign": "center"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "custom": {
+    "largeScreen": false
+  },
+  "params": {},
+  "propConfig": {
+    "custom.largeScreen": {
+      "binding": {
+        "config": {
+          "expression": "({page.props.dimensions.viewport.width} \u003e\u003d 700)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "240px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.largeScreen"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "Main/Sidebar",
+          "useDefaultViewWidth": true
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Motor"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "type": "ia.symbol.motor"
+          },
+          {
+            "meta": {
+              "name": "Valve"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "type": "ia.symbol.valve"
+          },
+          {
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "basis": "34px"
+            },
+            "props": {
+              "text": "Sequencer"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "Main/Main"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

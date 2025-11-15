@@ -1,0 +1,349 @@
+{
+  "pages": {
+    "/": {
+      "docks": {
+        "right": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "dock-menu-nav",
+            "modal": true,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 50,
+            "viewParams": {},
+            "viewPath": "Main/Menu_Nav"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 64,
+            "viewParams": {},
+            "viewPath": "Framework/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Main/00_Operate"
+    },
+    "/Alarm": {
+      "docks": {
+        "right": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "dock-menu-nav",
+            "modal": true,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 50,
+            "viewParams": {},
+            "viewPath": "Main/Menu_Nav"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 64,
+            "viewParams": {},
+            "viewPath": "Framework/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Main/05_Alarm"
+    },
+    "/Control": {
+      "docks": {
+        "right": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "dock-menu-nav",
+            "modal": true,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 50,
+            "viewParams": {},
+            "viewPath": "Main/Menu_Nav"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 64,
+            "viewParams": {},
+            "viewPath": "Framework/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Main/01_Control"
+    },
+    "/Historian": {
+      "docks": {
+        "right": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "dock-menu-nav",
+            "modal": true,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 50,
+            "viewParams": {},
+            "viewPath": "Main/Menu_Nav"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 64,
+            "viewParams": {},
+            "viewPath": "Framework/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Main/04_Historian"
+    },
+    "/Maintenance": {
+      "docks": {
+        "right": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "dock-menu-nav",
+            "modal": true,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 50,
+            "viewParams": {},
+            "viewPath": "Main/Menu_Nav"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 64,
+            "viewParams": {},
+            "viewPath": "Framework/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Main/03_Mainteance"
+    },
+    "/Operate": {
+      "docks": {
+        "right": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "dock-menu-nav",
+            "modal": true,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 50,
+            "viewParams": {},
+            "viewPath": "Main/Menu_Nav"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 64,
+            "viewParams": {},
+            "viewPath": "Framework/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Main/00_Operate"
+    },
+    "/Scoreboard": {
+      "docks": {
+        "right": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "dock-menu-nav",
+            "modal": true,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 50,
+            "viewParams": {},
+            "viewPath": "Main/Menu_Nav"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 64,
+            "viewParams": {},
+            "viewPath": "Framework/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Main/02_Scoreboard"
+    },
+    "/Security": {
+      "docks": {
+        "right": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "dock-menu-nav",
+            "modal": true,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 50,
+            "viewParams": {},
+            "viewPath": "Main/Menu_Nav"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 64,
+            "viewParams": {},
+            "viewPath": "Framework/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Main/07_Security"
+    },
+    "/Setup": {
+      "docks": {
+        "right": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "dock-menu-nav",
+            "modal": true,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 50,
+            "viewParams": {},
+            "viewPath": "Main/Menu_Nav"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 64,
+            "viewParams": {},
+            "viewPath": "Framework/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Main/06_Setup"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "top-bottom"
+  }
+}

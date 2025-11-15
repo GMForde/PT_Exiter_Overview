@@ -1,0 +1,233 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 68,
+      "width": 1924
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "logoImage"
+            },
+            "position": {
+              "height": 54,
+              "width": 225,
+              "x": 15,
+              "y": 5
+            },
+            "props": {
+              "fit": {
+                "height": 60,
+                "mode": "absolute",
+                "width": 200
+              },
+              "source": "/system/images/Logo/Logo.png"
+            },
+            "type": "ia.display.image"
+          },
+          {
+            "meta": {
+              "name": "logoLabel"
+            },
+            "position": {
+              "height": 22,
+              "width": 45,
+              "x": 217,
+              "y": 35
+            },
+            "props": {
+              "style": {
+                "fontSize": "24px"
+              },
+              "text": "EXETER",
+              "textStyle": {
+                "color": "#808080",
+                "fontSize": 10
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "logo"
+        },
+        "position": {
+          "basis": "361px",
+          "shrink": 0
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "HorizontalMenu"
+        },
+        "position": {
+          "basis": "1000px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.items[0].style.classes": {
+            "binding": {
+              "config": {
+                "path": "page.props.path"
+              },
+              "transforms": [
+                {
+                  "code": "\t# default startup page\n\tif value \u003d\u003d \u0027/\u0027:\n\t\treturn \"framework/header-selected\"\n\telif (value.find(\"ignition-101\") \u003e\u003d 0):\n\t\treturn \"framework/header-selected\"\n\telse:\n\t\treturn \"\"",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.items[1].style.classes": {
+            "binding": {
+              "config": {
+                "expression": "indexOf({page.props.path},\"layouts\")"
+              },
+              "transforms": [
+                {
+                  "fallback": "",
+                  "inputType": "range",
+                  "mappings": [
+                    {
+                      "input": {
+                        "max": 100,
+                        "min": 0
+                      },
+                      "output": "framework/header-selected"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "itemStyle": {
+            "classes": "Framework/Header_HorizontalMenu_Itens"
+          },
+          "items": [
+            {
+              "enabled": true,
+              "icon": {
+                "color": "#FFFFFF",
+                "path": "material/home"
+              },
+              "label": "OPERATE",
+              "style": {},
+              "target": "/Operate"
+            },
+            {
+              "enabled": true,
+              "icon": {
+                "color": "#FFFFFF",
+                "path": "material/build"
+              },
+              "label": "CONTROL",
+              "style": {},
+              "target": "/Control"
+            },
+            {
+              "enabled": true,
+              "icon": {
+                "color": "#FFFFFF",
+                "path": "material/local_hospital"
+              },
+              "label": "SCOREBOARD",
+              "style": {
+                "classes": ""
+              },
+              "target": "/Scoreboard"
+            },
+            {
+              "enabled": true,
+              "icon": {
+                "color": "#FFFFFF",
+                "path": "material/trending_up"
+              },
+              "label": "MAINTENCANCE",
+              "style": {
+                "classes": ""
+              },
+              "target": "/Maintenance"
+            },
+            {
+              "enabled": true,
+              "icon": {
+                "color": "#FFFFFF",
+                "path": "material/notifications"
+              },
+              "label": "HISTORIAN",
+              "style": {
+                "classes": ""
+              },
+              "target": "/Historian"
+            },
+            {
+              "enabled": true,
+              "icon": {
+                "color": "#FFFFFF",
+                "path": "material/handyman"
+              },
+              "label": "ALARM",
+              "style": {
+                "classes": ""
+              },
+              "target": "/Alarm"
+            },
+            {
+              "enabled": true,
+              "icon": {
+                "color": "#FFFFFF",
+                "path": "material/lock"
+              },
+              "label": "SETUP",
+              "style": {
+                "classes": ""
+              },
+              "target": "/Setup"
+            },
+            {
+              "enabled": true,
+              "icon": {
+                "color": "#FFFFFF",
+                "path": "material/lock"
+              },
+              "label": "Security",
+              "style": {
+                "classes": ""
+              },
+              "target": "/Security"
+            }
+          ],
+          "style": {
+            "border": "none",
+            "classes": "Framework/Header_HorizontalMenu"
+          }
+        },
+        "type": "ia.navigation.horizontalmenu"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-start",
+      "style": {
+        "backgroundColor": "#111111",
+        "classes": "framework/header"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}
